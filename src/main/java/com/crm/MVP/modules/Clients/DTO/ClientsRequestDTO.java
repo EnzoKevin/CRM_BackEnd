@@ -9,8 +9,6 @@ import lombok.Setter;
 @Setter
 public class ClientsRequestDTO {
 
-    @NotBlank(message = "O Id do cliente não pode ser nulo")
-    @Size(max = 100, message = "O Id do cliente deve ter no máximo 100 caracteres.")
     private long id;
 
     @NotBlank(message = "O nome do cliente não pode ser nulo")

@@ -107,6 +107,10 @@ public class BusinessRepository {
         document.put("data", business.getData());
         document.put("estagioDeNegociacao", business.getEstagioDeNegociacao());
         document.put("clienteId", business.getClienteId());
+        document.put("contact", business.getContact());
+        document.put("probability", business.getProbability());
+        document.put("closeDate", business.getCloseDate());
+        document.put("owner", business.getOwner());
         return document;
     }
 
@@ -119,6 +123,11 @@ public class BusinessRepository {
         business.setData(snapshot.getString("data"));
         business.setEstagioDeNegociacao(snapshot.getString("estagioDeNegociacao"));
         business.setClienteId(snapshot.getLong("clienteId"));
+        business.setContact(snapshot.getString("contact"));
+        business.setProbability(snapshot.getLong("probability") == null ? null :
+                snapshot.getLong("probability").intValue());
+        business.setCloseDate(snapshot.getString("closeDate"));
+        business.setOwner(snapshot.getString("owner"));
         return business;
     }
 

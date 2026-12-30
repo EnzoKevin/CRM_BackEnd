@@ -16,4 +16,7 @@ public class Business {
     private String data;
     private String estagioDeNegociacao;
     private Long clienteId;
+    private Integer probability;
+    private String closeDate;
+    private String owner;
 }

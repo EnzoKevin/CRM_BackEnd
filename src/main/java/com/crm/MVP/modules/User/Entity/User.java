@@ -17,6 +17,13 @@ public class User {
     private boolean notificacoesEmail;
     private boolean alertasWeb;
     private boolean resumoSemanal;
+    private String role;
+    private String status;
+    private String department;
+    private String joinDate;
+    private int dealsCount;
+    private java.math.BigDecimal revenueGenerated;
+    private String avatar;
 
     // Getters and Setters
     

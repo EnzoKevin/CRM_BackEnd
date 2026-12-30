@@ -109,6 +109,13 @@ public class UserRepository {
         document.put("notificacoesEmail", user.isNotificacoesEmail());
         document.put("alertasWeb", user.isAlertasWeb());
         document.put("resumoSemanal", user.isResumoSemanal());
+        document.put("role", user.getRole());
+        document.put("status", user.getStatus());
+        document.put("department", user.getDepartment());
+        document.put("joinDate", user.getJoinDate());
+        document.put("dealsCount", user.getDealsCount());
+        document.put("revenueGenerated", user.getRevenueGenerated());
+        document.put("avatar", user.getAvatar());
         return document;
     }
 
@@ -124,6 +131,21 @@ public class UserRepository {
         user.setNotificacoesEmail(Boolean.TRUE.equals(snapshot.getBoolean("notificacoesEmail")));
         user.setAlertasWeb(Boolean.TRUE.equals(snapshot.getBoolean("alertasWeb")));
         user.setResumoSemanal(Boolean.TRUE.equals(snapshot.getBoolean("resumoSemanal")));
+        user.setRole(snapshot.getString("role"));
+        user.setStatus(snapshot.getString("status"));
+        user.setDepartment(snapshot.getString("department"));
+        user.setJoinDate(snapshot.getString("joinDate"));
+        Long dealsCount = snapshot.getLong("dealsCount");
+        user.setDealsCount(dealsCount == null ? 0 : dealsCount.intValue());
+        Object revenue = snapshot.get("revenueGenerated");
+        if (revenue instanceof Number number) {
+            user.setRevenueGenerated(java.math.BigDecimal.valueOf(number.doubleValue()).stripTrailingZeros());
+        } else if (revenue instanceof String text) {
+            user.setRevenueGenerated(new java.math.BigDecimal(text).stripTrailingZeros());
+        } else {
+            user.setRevenueGenerated(java.math.BigDecimal.ZERO);
+        }
+        user.setAvatar(snapshot.getString("avatar"));
         return user;
     }
 }
